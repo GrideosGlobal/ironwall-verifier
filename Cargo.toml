@@ -1,0 +1,44 @@
+[package]
+name = "ironwall-verifier"
+version = "0.1.0"
+edition = "2021"
+description = "no_std Groth16 BN254 verifier for Ironwall Gate 2 (Cloudflare Workers edge)"
+license = "MIT"
+repository = "https://github.com/GrideosGlobal/ironwall-verifier"
+readme = "README.md"
+
+[lib]
+crate-type = ["rlib"]
+
+[features]
+default = []
+# Enable to build native test harness (pulls in std + proof generation)
+test-harness = ["std", "ark-groth16/r1cs", "ark-relations", "ark-ff/std", "ark-std/std", "ark-bn254/std", "ark-groth16/std", "ark-serialize/std"]
+std = []
+
+[dependencies]
+ark-bn254      = { version = "0.4", default-features = false, features = ["curve"] }
+ark-groth16    = { version = "0.4", default-features = false }
+ark-ec         = { version = "0.4", default-features = false }
+ark-ff         = { version = "0.4", default-features = false }
+ark-serialize  = { version = "0.4", default-features = false }
+ark-std        = { version = "0.4", default-features = false }
+ark-relations  = { version = "0.4", default-features = false, optional = true }
+ark-snark      = { version = "0.4", default-features = false }
+
+[dev-dependencies]
+ark-bn254      = { version = "0.4", features = ["curve"] }
+ark-groth16    = { version = "0.4", features = ["r1cs"] }
+ark-relations  = { version = "0.4" }
+ark-snark      = { version = "0.4" }
+ark-ff         = { version = "0.4" }
+ark-std        = { version = "0.4" }
+ark-serialize  = { version = "0.4" }
+base64         = "0.22"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
